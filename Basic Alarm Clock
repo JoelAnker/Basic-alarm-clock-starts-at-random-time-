@@ -1,0 +1,18 @@
+import random
+import time
+
+stopAt = int(input("What time do you want to wake up? (Round to the nearest hour)"))
+timer = random.randint(0,12)
+if stopAt > 12:
+    print("N/A")
+    stopAt = int(input("What time do you want to wake up? (Round to the nearest hour)"))
+while stopAt != timer:
+    print(f"{timer}:00")
+    timer += 1
+    time.sleep(1)
+    if timer > 12:
+        timer = 1
+if timer == stopAt:
+    print(f"Wake Up, its {timer}:00!")
+else:
+    print("N/A")
